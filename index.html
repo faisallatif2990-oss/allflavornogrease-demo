@@ -181,6 +181,8 @@
   .extra-row .info b{font-weight:600;font-size:14.5px;display:block}
   .extra-row .info span{font-size:13px;color:var(--muted)}
   .extra-row .price{font-size:14.5px}
+  .extra-row .thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:var(--surface-2)}
+  @media (max-width:480px){.extra-row{gap:12px}.extra-row .thumb{width:48px;height:48px}}
 
   /* Story */
   .story-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
@@ -288,6 +290,11 @@
   .order-card .actions button.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
   .order-card .actions button.primary:hover{background:var(--accent-hover)}
   .dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+  .dash-profile{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+  .dash-profile .avatar{width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none;text-transform:uppercase}
+  .dash-profile .who{flex:1;min-width:0}
+  .dash-profile .who b{display:block;font-size:16px}
+  .dash-profile .who span{font-size:13.5px;color:var(--muted)}
   @media (max-width:520px){.dash-stats{grid-template-columns:1fr}}
   .dash-stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}
   .dash-stat .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -315,13 +322,14 @@
       <a href="#menu">Menu</a>
       <a href="#story">Our story</a>
       <a href="#visit">Visit</a>
+      <a href="#dashboard" id="dashNavLink">Dashboard</a>
     </nav>
     <div class="header-actions">
       <a class="header-phone" href="tel:+13233180409">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         (323) 318-0409
       </a>
-      <button class="btn btn-secondary" id="myOrdersBtn" type="button">My Orders <span class="badge num" id="ordersBadge" hidden>0</span></button>
+      <button class="btn btn-secondary" id="myOrdersBtn" type="button">My Dashboard <span class="badge num" id="ordersBadge" hidden>0</span></button>
       <button class="btn btn-primary" id="cartBtn" type="button">Cart <span class="badge num" id="cartBadge" hidden style="background:var(--accent-ink);color:var(--accent)">0</span></button>
     </div>
   </div>
@@ -499,12 +507,12 @@
       <p>Sauces, sides and something cold to drink.</p>
     </div>
     <div class="extras" id="extrasList">
-      <div class="extra-row"><div class="info"><b>Papa&rsquo;s Green Sauce</b><span>Cilantro-based house sauce</span></div><span class="price num">$1.00</span><span class="ctl-col"><span class="ctl" data-ctl="extra-sauce"></span></span></div>
-      <div class="extra-row"><div class="info"><b>Sour Cream</b><span>Extra side</span></div><span class="price num">$1.00</span><span class="ctl-col"><span class="ctl" data-ctl="extra-sourcream"></span></span></div>
-      <div class="extra-row"><div class="info"><b>Pico de Gallo</b><span>Fresh, on the side</span></div><span class="price num">$1.00</span><span class="ctl-col"><span class="ctl" data-ctl="extra-pico"></span></span></div>
-      <div class="extra-row"><div class="info"><b>Extra Cheese</b><span>Mexican cheese blend</span></div><span class="price num">$2.00</span><span class="ctl-col"><span class="ctl" data-ctl="extra-cheese"></span></span></div>
-      <div class="extra-row"><div class="info"><b>Canned Drink</b><span>Ask what&rsquo;s cold today</span></div><span class="price num">$1.00</span><span class="ctl-col"><span class="ctl" data-ctl="drink-can"></span></span></div>
-      <div class="extra-row"><div class="info"><b>Bottled Drink</b><span>Ask what&rsquo;s cold today</span></div><span class="price num">$2.00</span><span class="ctl-col"><span class="ctl" data-ctl="drink-bottle"></span></span></div>
+      <div class="extra-row"><img class="thumb" src="assets/extra-greensauce.webp" alt="A small bowl of Papa's green cilantro sauce" loading="lazy" /><div class="info"><b>Papa&rsquo;s Green Sauce</b><span>Cilantro-based house sauce</span></div><span class="price num">$1.00</span><span class="ctl-col"><span class="ctl" data-ctl="extra-sauce"></span></span></div>
+      <div class="extra-row"><img class="thumb" src="assets/extra-sourcream.webp" alt="A small bowl of sour cream" loading="lazy" /><div class="info"><b>Sour Cream</b><span>Extra side</span></div><span class="price num">$1.00</span><span class="ctl-col"><span class="ctl" data-ctl="extra-sourcream"></span></span></div>
+      <div class="extra-row"><img class="thumb" src="assets/extra-pico.webp" alt="A small bowl of pico de gallo with tomato, onion and cilantro" loading="lazy" /><div class="info"><b>Pico de Gallo</b><span>Fresh, on the side</span></div><span class="price num">$1.00</span><span class="ctl-col"><span class="ctl" data-ctl="extra-pico"></span></span></div>
+      <div class="extra-row"><img class="thumb" src="assets/extra-cheese.webp" alt="A bowl of shredded Mexican cheese blend" loading="lazy" /><div class="info"><b>Extra Cheese</b><span>Mexican cheese blend</span></div><span class="price num">$2.00</span><span class="ctl-col"><span class="ctl" data-ctl="extra-cheese"></span></span></div>
+      <div class="extra-row"><img class="thumb" src="assets/drink-can.webp" alt="A chilled canned drink covered in condensation" loading="lazy" /><div class="info"><b>Canned Drink</b><span>Ask what&rsquo;s cold today</span></div><span class="price num">$1.00</span><span class="ctl-col"><span class="ctl" data-ctl="drink-can"></span></span></div>
+      <div class="extra-row"><img class="thumb" src="assets/drink-bottle.webp" alt="A chilled bottled drink" loading="lazy" /><div class="info"><b>Bottled Drink</b><span>Ask what&rsquo;s cold today</span></div><span class="price num">$2.00</span><span class="ctl-col"><span class="ctl" data-ctl="drink-bottle"></span></span></div>
     </div>
   </section>
 
@@ -602,10 +610,10 @@
   <div class="panel-body" id="cartPanelBody"></div>
 </aside>
 
-<!-- My Orders panel -->
-<aside class="panel" id="ordersPanel" aria-label="My orders" aria-hidden="true">
+<!-- Customer dashboard panel -->
+<aside class="panel" id="ordersPanel" aria-label="My dashboard" aria-hidden="true">
   <div class="panel-head">
-    <h2>My Orders</h2>
+    <h2>My Dashboard</h2>
     <button class="icon-btn" type="button" data-close aria-label="Close">×</button>
   </div>
   <div class="panel-body" id="ordersPanelBody"></div>
@@ -662,6 +670,7 @@ function save(key, val) {
 }
 var cart = load("afg_cart", {});
 var orders = load("afg_orders", []);
+var profile = load("afg_customer", null);
 var reviewDismissed = load("afg_review_dismissed", {});
 var ownerAuthed = false;
 var confirmReviewDismissed = false;
@@ -807,7 +816,7 @@ function renderCartPanel() {
         '<button class="btn btn-secondary" type="button" id="confirmReviewNotNow">Not now</button></div></div>') +
       '<div class="summary-box">' + rows +
         '<div class="row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:10px"><span>Total due at pickup</span><b class="num">' + money(lastOrder.total) + "</b></div></div>" +
-      '<button class="btn btn-primary btn-block" type="button" id="confirmTrack" style="min-height:48px">Track in My Orders</button>' +
+      '<button class="btn btn-primary btn-block" type="button" id="confirmTrack" style="min-height:48px">Track in My Dashboard</button>' +
       '<button class="btn btn-secondary btn-block" type="button" data-close style="min-height:48px;margin-top:10px">Done</button>';
     var nn = document.getElementById("confirmReviewNotNow");
     if (nn) nn.addEventListener("click", function () { confirmReviewDismissed = true; renderCartPanel(); });
@@ -840,6 +849,10 @@ function renderCartPanel() {
       '<p style="font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0">Pay at the counter when you pick up</p>' +
     "</form>";
   renderControlsInto(body);
+  if (profile) {
+    var cn = document.getElementById("coName"); if (cn && !cn.value) cn.value = profile.name;
+    var cp = document.getElementById("coPhone"); if (cp && !cp.value) cp.value = profile.phone;
+  }
   document.getElementById("checkoutForm").addEventListener("submit", placeOrder);
 }
 function renderControlsInto() { renderControls(); }
@@ -865,6 +878,7 @@ function placeOrder(e) {
     placedAt: new Date().toISOString()
   };
   orders.unshift(order); save("afg_orders", orders);
+  if (!profile) { profile = { name: name, phone: phone }; save("afg_customer", profile); }
   lastOrder = order; confirmReviewDismissed = false;
   cart = {}; save("afg_cart", cart);
   cartView = "confirm";
@@ -892,9 +906,12 @@ function orderCardHTML(o, isOwner) {
     html += '<div class="actions">';
     if (nx) html += '<button type="button" class="primary" data-advance="' + esc(o.id) + '">' + nx[1] + "</button>";
     if (o.status !== "pickedup" && o.status !== "cancelled") html += '<button type="button" data-cancel="' + esc(o.id) + '">Cancel order</button>';
+    html += "</div></div>";
+  } else if (o.status !== "cancelled") {
+    html += '<div class="actions"><button type="button" data-reorder="' + esc(o.id) + '">Reorder these items</button></div></div>';
+  } else {
     html += "</div>";
   }
-  html += "</div>";
   if (!isOwner && o.status === "pickedup" && !reviewDismissed[o.id]) {
     html += '<div class="review-box" style="margin:-4px 0 16px"><p>' + esc(o.id) + ' picked up — enjoyed it? A quick Google review helps the shop a lot.</p>' +
       '<div class="row"><a class="btn btn-primary" href="' + REVIEW_URL + '" target="_blank" rel="noopener">Review us on Google</a>' +
@@ -902,27 +919,90 @@ function orderCardHTML(o, isOwner) {
   }
   return html;
 }
+function initials(n) {
+  var p = String(n || "").trim().split(/\s+/);
+  return (((p[0] || "")[0] || "") + ((p[1] || "")[0] || "")).toUpperCase();
+}
 function renderOrders() {
   var body = document.getElementById("ordersPanelBody");
   var act = orders.filter(function (o) { return ACTIVE[o.status]; });
   var done = orders.filter(function (o) { return o.status === "pickedup" || o.status === "cancelled"; });
-  if (!orders.length) {
-    body.innerHTML = '<p class="empty-note">No orders yet.<br />When you place a pickup order, it will show up here with live status.</p>';
-    return;
-  }
   var html = "";
-  if (act.length) html += act.map(function (o) { return orderCardHTML(o, false); }).join("");
-  else html += '<p class="empty-note" style="padding:16px">Nothing in progress right now.</p>';
-  if (done.length) {
-    html += '<h3 style="font-size:15px;font-weight:600;margin:20px 0 12px">Completed</h3>' + done.map(function (o) { return orderCardHTML(o, false); }).join("");
+  if (profile) {
+    var spent = orders.reduce(function (s, o) { return s + (o.status === "cancelled" ? 0 : o.total); }, 0);
+    html +=
+      '<div class="dash-profile">' +
+        '<div class="avatar" aria-hidden="true">' + esc(initials(profile.name)) + "</div>" +
+        '<div class="who"><b>' + esc(profile.name) + "</b><span>" + esc(profile.phone) + "</span></div>" +
+        '<button class="btn btn-secondary" type="button" id="custSignOut" style="min-height:44px">Sign out</button>' +
+      "</div>" +
+      '<div class="dash-stats">' +
+        '<div class="dash-stat"><div class="v num">' + act.length + '</div><div class="l">In progress</div></div>' +
+        '<div class="dash-stat"><div class="v num">' + orders.length + '</div><div class="l">Orders placed</div></div>' +
+        '<div class="dash-stat"><div class="v num">' + money(spent) + '</div><div class="l">Total spent</div></div>' +
+      "</div>";
+  } else {
+    html +=
+      '<div class="order-card"><h3 style="font-size:16px;margin:0 0 6px">Your dashboard</h3>' +
+      '<p style="color:var(--body);margin:0 0 14px;font-size:14.5px;line-height:1.55">Sign in with your name and phone to keep your orders in one place, follow pickup status as it changes, and reorder your usual in one tap.</p>' +
+      '<form id="custSignInForm">' +
+        '<div class="field"><label for="custName">Your name</label><input id="custName" type="text" autocomplete="name" /></div>' +
+        '<div class="field"><label for="custPhone">Phone</label><input id="custPhone" type="tel" autocomplete="tel" /></div>' +
+        '<p class="field-err" id="custErr">Please add your name and phone number.</p>' +
+        '<button class="btn btn-primary btn-block" type="submit" style="min-height:48px">Sign in</button>' +
+      "</form></div>";
+  }
+  if (!orders.length) {
+    html += '<p class="empty-note">No orders yet.<br />When you place a pickup order, it will show up here with live status.</p>';
+  } else {
+    html += '<h3 class="dash-sec" style="margin-top:4px">In progress</h3>';
+    if (act.length) html += act.map(function (o) { return orderCardHTML(o, false); }).join("");
+    else html += '<p class="empty-note" style="padding:16px">Nothing in progress right now.</p>';
+    if (done.length) {
+      html += '<h3 class="dash-sec">Order history</h3>' + done.map(function (o) { return orderCardHTML(o, false); }).join("");
+    }
+  }
+  if (profile) {
+    html += '<div class="review-box"><p>Enjoying All Flavor No Grease? A quick Google review helps the shop a lot.</p>' +
+      '<div class="row"><a class="btn btn-primary" href="' + REVIEW_URL + '" target="_blank" rel="noopener">Review us on Google</a></div></div>';
   }
   body.innerHTML = html;
+  var sf = document.getElementById("custSignInForm");
+  if (sf) sf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = document.getElementById("custName").value.trim();
+    var p = document.getElementById("custPhone").value.trim();
+    if (!n || !p) { document.getElementById("custErr").style.display = "block"; return; }
+    profile = { name: n, phone: p }; save("afg_customer", profile);
+    toast("Signed in — welcome, " + n.split(/\s+/)[0]);
+    renderOrders();
+  });
+  var so = document.getElementById("custSignOut");
+  if (so) so.addEventListener("click", function () {
+    profile = null; save("afg_customer", null);
+    toast("Signed out");
+    renderOrders();
+  });
 }
 function openOrders() { renderOrders(); openPanel("ordersPanel"); }
 document.getElementById("myOrdersBtn").addEventListener("click", openOrders);
+document.getElementById("dashNavLink").addEventListener("click", function (e) { e.preventDefault(); openOrders(); });
 document.addEventListener("click", function (e) {
   var d = e.target.closest("[data-review-dismiss]");
-  if (d) { reviewDismissed[d.getAttribute("data-review-dismiss")] = true; save("afg_review_dismissed", reviewDismissed); renderOrders(); }
+  if (d) { reviewDismissed[d.getAttribute("data-review-dismiss")] = true; save("afg_review_dismissed", reviewDismissed); renderOrders(); return; }
+  var ro = e.target.closest("[data-reorder]");
+  if (ro) {
+    var oid = ro.getAttribute("data-reorder");
+    for (var i = 0; i < orders.length; i++) {
+      if (orders[i].id === oid) {
+        orders[i].items.forEach(function (it) { if (MENU[it.id]) cart[it.id] = (cart[it.id] || 0) + it.qty; });
+        break;
+      }
+    }
+    save("afg_cart", cart); renderControls();
+    toast("Your usual is in the cart");
+    cartView = "cart"; openCart();
+  }
 });
 
 /* ---------- Owner dashboard ---------- */
